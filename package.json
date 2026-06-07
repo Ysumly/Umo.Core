@@ -1,0 +1,9 @@
+{
+    "name": "com.umo.core",
+    "version": "0.3.0",
+    "displayName": "Umo Core",
+    "description": "Umo Framework 核心 — 单例体系、计时器、ManagerHub、事件总线、日志工具。所有扩展包的基石。",
+    "unity": "6000.0",
+    "keywords": ["umo", "core", "framework", "singleton", "manager"],
+    "dependencies": {}
+}

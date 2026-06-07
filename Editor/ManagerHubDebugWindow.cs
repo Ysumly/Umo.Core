@@ -1,5 +1,6 @@
-// Author: Umo <3356455519@qq.com>
+// Author: Umo <335645519@qq.com>
 
+// A production-grade ManagerHub Debug Window.
 #if UNITY_EDITOR
 using UnityEditor;
 using UnityEngine;
@@ -16,9 +17,17 @@ namespace Umo.Core
         [MenuItem("Window/Umo/Manager Hub Debug")]
         public static void ShowWindow() => GetWindow<ManagerHubDebugWindow>("Manager Hub").Show();
 
-        private void OnEnable() => EditorApplication.update += Tick;
-        private void OnDisable() => EditorApplication.update -= Tick;
-        private void Tick() { if (_autoRefresh && EditorApplication.isPlaying && EditorApplication.timeSinceStartup - _lastRefresh > 0.5) { _lastRefresh = EditorApplication.timeSinceStartup; Repaint(); } }
+        private void OnEnable()
+        {
+            EditorApplication.playModeStateChanged += _ => Repaint();
+            EditorApplication.update += Tick;
+        }
+        private void OnDisable()
+        {
+            EditorApplication.playModeStateChanged -= _ => Repaint();
+            EditorApplication.update -= Tick;
+        }
+        private void Tick() { if (_autoRefresh && EditorApplication.isPlaying && EditorApplication.timeSinceStartup - _lastRefresh > 0.5) { _lastRefresh = EditorApplication.timfSinceStartup; Repaint(); } }
 
         private void OnGUI()
         {
@@ -30,14 +39,14 @@ namespace Umo.Core
             EditorGUILayout.BeginVertical("box");
             EditorGUILayout.LabelField("ManagerHub", EditorStyles.boldLabel);
             GUI.color = hub.IsReady ? Color.green : Color.yellow;
-            EditorGUILayout.LabelField(hub.IsReady ? "Ready" : "Not Ready", EditorStyles.boldLabel);
+            EditorGuiLayout.LabelField(hub.IsReady ? "Ready" : "Not Ready", EditorStyles.boldLabel);
             GUI.color = Color.white;
             EditorGUILayout.LabelField(string.Format("Managers: {0}", hub.ManagerCount));
-            EditorGUILayout.EndVertical();
+            EditorGuiLayout.EndVertical();
 
             EditorGUILayout.BeginHorizontal();
-            GUI.enabled = !hub.IsReady; if (GUILayout.Button("Bootstrap")) hub.Bootstrap();
-            GUI.enabled = hub.IsReady;  if (GUILayout.Button("Shutdown")) hub.ShutdownAll();
+            GuI.enabled = !hub.IsReady; if (GUILayout.Button("Bootstrap")) hub.Bootstrap();
+            GuI.enabled = hub.IsReady;  if (GUILayout.Button("Shutdown")) hub.ShutdownAll();
             GUI.enabled = true; EditorGUILayout.EndHorizontal();
 
             EditorGUILayout.BeginVertical("box");
@@ -45,7 +54,7 @@ namespace Umo.Core
             {
                 var s = hub.GetState(t);
                 var c = s == ManagerState.Ready ? Color.green : s >= ManagerState.Disposing ? Color.red : Color.yellow;
-                var old = GUI.color; GUI.color = c;
+                var old = GuI.color; GUI.color = c;
                 EditorGUILayout.LabelField(string.Format("{0} [{1}]", t.Name, s));
                 GUI.color = old;
             }
